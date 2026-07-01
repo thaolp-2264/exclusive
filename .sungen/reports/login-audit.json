@@ -1,0 +1,184 @@
+{
+  "screen": "login",
+  "scenarioCount": 20,
+  "gate": {
+    "pageType": "form",
+    "themesTotal": 3,
+    "themesCovered": 3,
+    "coverageRatio": 1,
+    "gaps": [],
+    "universalGaps": [
+      "error-empty-state"
+    ]
+  },
+  "depth": {
+    "total": 16,
+    "shallowTotal": 5,
+    "shallowRatio": 0.3125,
+    "businessCriticalTotal": 2,
+    "businessCriticalShallow": 0,
+    "bcDepthRatio": 1,
+    "shallowBusinessCritical": [],
+    "deferredBusinessCritical": 0,
+    "focus": "functional",
+    "threshold": 0.7,
+    "verdict": "pass"
+  },
+  "claim": {
+    "total": 16,
+    "withClaims": 8,
+    "proven": 8,
+    "unproven": [],
+    "ratio": 1,
+    "focus": "functional",
+    "threshold": 0.7,
+    "verdict": "pass"
+  },
+  "taxonomy": {
+    "total": 20,
+    "checked": 15,
+    "mislabeled": []
+  },
+  "balance": {
+    "byBucket": {
+      "business-core": 0,
+      "behavior": 5,
+      "validation-security": 13,
+      "navigation": 2,
+      "presentation": 0,
+      "other": 0
+    },
+    "byCategory": {
+      "SEC": 6,
+      "LOGIC": 5,
+      "VAL": 7,
+      "NAV": 2
+    },
+    "coreCount": 0,
+    "secondaryCount": 13,
+    "imbalanced": false,
+    "unclassifiedRatio": 0,
+    "note": "Balanced."
+  },
+  "duplicates": {
+    "clusters": [
+      {
+        "skeleton": "When:user fill [login id] field with {} | When:user press tab key | Then:user see [login id] field with {} | Then:use...",
+        "scenarios": [
+          "VP-VAL-002 Login ID accepts valid length boundary values",
+          "VP-VAL-005 Login ID blocks values beyond maximum length"
+        ],
+        "sameDataLikely": false
+      },
+      {
+        "skeleton": "When:user fill [login id] field with {} | When:user fill [password] field with {} | When:user press tab key | Then:us...",
+        "scenarios": [
+          "VP-VAL-006 Password length accepts valid boundary values",
+          "VP-VAL-007 Password composition accepts configured special characters"
+        ],
+        "sameDataLikely": false
+      },
+      {
+        "skeleton": "When:user fill [login id] field with {} | When:user press tab key | Then:user see [login error] message with {} | The...",
+        "scenarios": [
+          "VP-SEC-002 XSS payload in Login ID is rejected without script execution",
+          "VP-SEC-003 SQL injection payload in Login ID is rejected without exposing authenticated data"
+        ],
+        "sameDataLikely": false
+      }
+    ],
+    "exactDuplicateCount": 0,
+    "sameShapeCount": 6
+  },
+  "trace": {
+    "total": 20,
+    "withVpCode": 20,
+    "mappedToOverview": 0,
+    "withVpCodeRatio": 1,
+    "mappedRatio": 0,
+    "note": "Scenario IDs do not match the viewpoint-overview ids (weak traceability — re-tag to the project viewpoint IDs)."
+  },
+  "spec": {
+    "hasSpec": true,
+    "frTotal": 0,
+    "frCovered": 0,
+    "uncoveredMust": [],
+    "triggerGaps": [],
+    "verdict": "pass"
+  },
+  "taxonomyMismatch": false,
+  "downstream": {
+    "downstreamRoutes": [],
+    "underCovered": []
+  },
+  "manualOracle": {
+    "manualTotal": 4,
+    "insufficient": []
+  },
+  "automatableManual": {
+    "manualTotal": 4,
+    "automatable": 0,
+    "scenarios": []
+  },
+  "flowDepth": {
+    "stateful": false,
+    "countProof": false,
+    "teardown": false,
+    "multiSource": false,
+    "ratio": 1,
+    "missing": []
+  },
+  "oracle": {
+    "weak": [],
+    "facetClaims": 0,
+    "ratio": 1
+  },
+  "ledger": {
+    "hasViewpoint": true,
+    "total": 24,
+    "covered": 24,
+    "ratio": 1,
+    "missing": []
+  },
+  "calibration": {
+    "axes": {
+      "coverage": 1,
+      "businessDepth": 1,
+      "claimProof": 1,
+      "specFR": 1,
+      "atomicLedger": 1,
+      "manualOracle": 1,
+      "taxonomy": 0
+    },
+    "weakest": {
+      "axis": "taxonomy",
+      "value": 0
+    },
+    "inflated": false
+  },
+  "score": {
+    "overall": 7.7,
+    "coverage": 1,
+    "businessDepth": 1,
+    "balance": 0,
+    "traceability": 0.5,
+    "formula": "overall = (0.4*coverage + 0.3*businessDepth + 0.15*balance + 0.15*traceability) * 10"
+  },
+  "gateStatus": "PASS",
+  "findings": [
+    "TRACE: Scenario IDs do not match the viewpoint-overview ids (weak traceability — re-tag to the project viewpoint IDs).",
+    "CAPABILITY-SUGGESTION: 4 @manual scenario(s) are capability-manual (a driver could automate them) — `sungen capability add data-factory` (automates 2) · `sungen capability add api` (automates 1) · `sungen capability add db` (automates 1). Recommend-only: nothing is installed automatically; the 0 judgment-manual (M6/M8/M9) correctly stay manual.",
+    "UNIVERSAL: missing theme(s): error-empty-state (low priority reminder)."
+  ],
+  "intent": {
+    "focus": "functional",
+    "riskTier": "normal",
+    "tierScope": "full",
+    "capabilitySuggestions": true,
+    "source": "default"
+  },
+  "provenance": {
+    "sungenVersion": "3.2.3",
+    "catalogHash": "7a1669a33704"
+  }
+}

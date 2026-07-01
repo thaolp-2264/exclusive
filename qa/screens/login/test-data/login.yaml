@@ -1,0 +1,146 @@
+# login Screen Test Data
+# Keep seeded account values environment-specific.
+
+valid_member:
+  email: "le.phuong.thao-b+stg1@sun-asterisk.com"
+  password: "Aa@123456"
+
+approved_member:
+  email: "le.phuong.thao-b+stg1@sun-asterisk.com"
+  password: "Aa@123456"
+  display_name: "お名前 お名前"
+  expected_page: "EX-0201 or EX-0202"
+
+approved_employee:
+  email: "le.phuong.thao-b+stg+web@sun-asterisk.com"
+  password: "Aa@123456"
+  display_name: "カナ カナ"
+  expected_page: "EX-0201 or EX-0202"
+
+rejected_account:
+  email: "member.rejected@example.com"
+  password: "Valid123"
+
+empty_value: ""
+
+error:
+  required_field: "必須項目です"
+  invalid_email_format: "半角英数記号 64文字以内で入力してください"
+  email_max_length: "半角英数記号 64文字以内で入力してください"
+  password_min_length: "8文字以上のパスワードを入力してください"
+  password_max_length: "255文字以内で入力してください"
+  password_format_invalid: "数字、アルファベット大文字・小文字をそれぞれ1つ以上含んだ8桁以上で入力してください"
+  login_failed: "ログインID（メールアドレス）もしくはパスワードが誤っています。"
+
+security:
+  xss_payload: "<script>alert('xss')</script>"
+  sql_payload: "' OR '1'='1"
+
+login_validation:
+  - case: "empty email"
+    email: ""
+    password: "Valid123"
+    expected_error: "必須項目です"
+  - case: "empty password"
+    email: "member.valid@example.com"
+    password: ""
+    expected_error: "必須項目です"
+  - case: "invalid email format"
+    email: "plainaddress"
+    password: "Valid123"
+    expected_error: "半角英数記号 64文字以内で入力してください"
+  - case: "password below minimum"
+    email: "member.valid@example.com"
+    password: "Abc1234"
+    expected_error: "8文字以上のパスワードを入力してください"
+
+email_length_valid_boundaries:
+  - case: "64 characters accepted"
+    email: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+    expected_value: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+
+email_length_invalid_boundaries:
+  - case: "65 characters blocked by maxlength"
+    email: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+    expected_value: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.co"
+
+password_length_invalid_boundaries:
+  - case: "7 characters rejected"
+    password: "Abc1234"
+    expected_error: "8文字以上のパスワードを入力してください"
+  - case: "256 characters rejected"
+    password: "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"
+    expected_error: "255文字以内で入力してください"
+
+password_length_valid_boundaries:
+  - case: "8 characters accepted"
+    password: "Valid123"
+  - case: "255 characters accepted"
+    password: "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"
+
+password_composition_invalid:
+  - case: "missing uppercase"
+    password: "valid123"
+    expected_error: "数字、アルファベット大文字・小文字をそれぞれ1つ以上含んだ8桁以上で入力してください"
+  - case: "missing lowercase"
+    password: "VALID123"
+    expected_error: "数字、アルファベット大文字・小文字をそれぞれ1つ以上含んだ8桁以上で入力してください"
+  - case: "missing number"
+    password: "Validpass"
+    expected_error: "数字、アルファベット大文字・小文字をそれぞれ1つ以上含んだ8桁以上で入力してください"
+
+password_composition_valid:
+  - case: "allowed special characters"
+    password: "Valid123./?!#$%&~*+_@=:;,-"
+
+authentication_failures:
+  - case: "email not found"
+    email: "not-found@example.com"
+    password: "Valid123"
+    expected_error: "ログインID（メールアドレス）もしくはパスワードが誤っています。"
+  - case: "wrong password"
+    email: "le.phuong.thao-b+stg1@sun-asterisk.com"
+    password: "Wrong123"
+    expected_error: "メールアドレスまたはパスワードが間違っています"
+
+first_time_user_navigation:
+  - case: "individual registration"
+    registration_type: "Individual"
+    expected_page: "Member Registration Screen"
+  - case: "corporate registration"
+    registration_type: "Corporate"
+    expected_page: "EX-0105"
+
+approval_routing:
+  - case: "auto approval no request"
+    email: "auto.no-request@example.com"
+    password: "Valid123"
+    expected_page: "EX-0109"
+  - case: "auto approval status 1"
+    email: "auto.status1@example.com"
+    password: "Valid123"
+    expected_page: "EX-0109"
+  - case: "auto approval status 2"
+    email: "auto.status2@example.com"
+    password: "Valid123"
+    expected_page: "EX-0201 or EX-0202"
+  - case: "auto approval status 3"
+    email: "auto.status3@example.com"
+    password: "Valid123"
+    expected_page: "EX-0113"
+  - case: "image upload no request"
+    email: "image.no-request@example.com"
+    password: "Valid123"
+    expected_page: "EX-0109"
+  - case: "image upload status 1"
+    email: "image.status1@example.com"
+    password: "Valid123"
+    expected_page: "EX-0112"
+  - case: "image upload status 2"
+    email: "image.status2@example.com"
+    password: "Valid123"
+    expected_page: "EX-0201 or EX-0202"
+  - case: "image upload status 3"
+    email: "image.status3@example.com"
+    password: "Valid123"
+    expected_page: "EX-0113"

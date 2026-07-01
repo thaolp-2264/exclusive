@@ -1,0 +1,12 @@
+{
+  "screen": "login",
+  "pageType": "form",
+  "focus": "functional",
+  "threshold": 0.7,
+  "bcDepthRatio": 1,
+  "verdict": "pass",
+  "businessCriticalTotal": 2,
+  "shallowTotal": 0,
+  "deepen": [],
+  "defer": []
+}

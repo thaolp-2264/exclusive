@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sungen generated files
+specs/.auth/
+test-results/
+playwright-report/
+.playwright-mcp/
+
+specs/.auth-mobile/
+.env.appium
+.sungen/figma-cache/
+.sungen/feedback/

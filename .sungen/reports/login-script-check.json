@@ -1,0 +1,17 @@
+{
+  "screen": "login",
+  "specPath": "C:\\Users\\le.phuong.thaob\\Exclusive\\specs\\generated\\login\\login.spec.ts",
+  "automatedScenarios": 16,
+  "manualScenarios": 4,
+  "specTestBlocks": 16,
+  "countMatch": true,
+  "missingInSpec": [],
+  "extraInSpec": [],
+  "drift": "in-sync",
+  "driftHunks": [],
+  "assertionlessTests": [],
+  "hollowSteps": [],
+  "bypass": false,
+  "status": "OK",
+  "findings": []
+}

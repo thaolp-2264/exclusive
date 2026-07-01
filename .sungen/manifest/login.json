@@ -1,0 +1,146 @@
+{
+  "screen": "login",
+  "builtAt": "2026-07-01T02:42:30.209Z",
+  "specSections": {
+    "overview": "34d6aa89d0a5",
+    "sections": "da39a3ee5e6b",
+    "login form": "d226528e5abb",
+    "fields": "7a21106525ae",
+    "field details": "97a0b64d4519",
+    "actions": "ffe254373f13",
+    "button behavior": "aef3390c9afe",
+    "validation rules": "cb6af97842e3",
+    "states": "5e1f13583585",
+    "business rules": "da39a3ee5e6b",
+    "authentication": "9f6e527779f5",
+    "login failure": "6eaf6414decf",
+    "page transition": "4a2b574d1cf1",
+    "forgot password": "47bc47487085",
+    "firsttime user button": "c4c3ab87777c",
+    "password visibility": "be0b2bc0603b",
+    "accessibility": "d9ed5847592c",
+    "notes": "573fd23cc8e5"
+  },
+  "entries": [
+    {
+      "scenario": "VP-SEC-005 Public login screen displays required controls without an authenticated session",
+      "vpCode": "VP-SEC-005",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-LOGIC-001 Login button state follows form validity",
+      "vpCode": "VP-LOGIC-001",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-001 Focus-out validation rejects invalid Login ID and Password values",
+      "vpCode": "VP-VAL-001",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-002 Login ID accepts valid length boundary values",
+      "vpCode": "VP-VAL-002",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-005 Login ID blocks values beyond maximum length",
+      "vpCode": "VP-VAL-005",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-003 Password length rejects invalid boundary values",
+      "vpCode": "VP-VAL-003",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-006 Password length accepts valid boundary values",
+      "vpCode": "VP-VAL-006",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-004 Password composition rejects values missing uppercase lowercase or number",
+      "vpCode": "VP-VAL-004",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-VAL-007 Password composition accepts configured special characters",
+      "vpCode": "VP-VAL-007",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-SEC-001 Authentication failures show a login error",
+      "vpCode": "VP-SEC-001",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-SEC-002 XSS payload in Login ID is rejected without script execution",
+      "vpCode": "VP-SEC-002",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-SEC-003 SQL injection payload in Login ID is rejected without exposing authenticated data",
+      "vpCode": "VP-SEC-003",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-LOGIC-004 Password visibility icon changes after toggle clicks",
+      "vpCode": "VP-LOGIC-004",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-NAV-001 Forgot Password link navigates to EX-0102",
+      "vpCode": "VP-NAV-001",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-NAV-002 First-time User button opens the configured registration path",
+      "vpCode": "VP-NAV-002",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-LOGIC-002 Submit valid 23BC member login creates an authenticated member session",
+      "vpCode": "VP-LOGIC-002",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-LOGIC-003 Valid Corporate Employee credentials authenticate and navigate to the approved corporate destination",
+      "vpCode": "VP-LOGIC-003",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-LOGIC-005 Successful login routes by approval method and exclusive request status",
+      "vpCode": "VP-LOGIC-005",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-SEC-004 Exclusive account with rejected status cannot login",
+      "vpCode": "VP-SEC-004",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    },
+    {
+      "scenario": "VP-SEC-006 Unauthenticated protected page access redirects to Login",
+      "vpCode": "VP-SEC-006",
+      "section": "login form",
+      "specHash": "d226528e5abb"
+    }
+  ]
+}

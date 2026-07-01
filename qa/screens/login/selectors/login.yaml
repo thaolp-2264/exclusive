@@ -1,0 +1,58 @@
+# login Screen Selectors
+# Fill via AI or manually
+
+login:
+  type: 'page'
+  value: '/D_FILbuT/login'
+
+login--button:
+  type: 'role'
+  value: 'button'
+  name: 'ログイン'
+  exact: true
+
+login id:
+  type: 'placeholder'
+  value: 'nissan@example.com'
+
+password:
+  type: 'locator'
+  value: 'input[name="password"]'
+
+password visibility:
+  type: 'locator'
+  value: 'input[name="password"] + div'
+
+eye open:
+  type: 'locator'
+  value: 'input[name="password"] + div path[d^="M12 4.5"]'
+
+eye close:
+  type: 'locator'
+  value: 'input[name="password"] + div path[d^="M12 7C"]'
+
+first-time user:
+  type: 'role'
+  value: 'button'
+  name: '初回利用の方はこちら'
+  exact: true
+
+forgot password:
+  type: 'locator'
+  value: 'span:has-text("こちら")'
+
+forgot password--page:
+  type: 'page'
+  value: '/D_FILbuT/forgot-password'
+
+member name:
+  type: 'text'
+  value: '{{approved_member.display_name}}'
+
+login error:
+  type: 'locator'
+  value: 'span[class*="!text-error"]'
+
+authentication error:
+  type: 'locator'
+  value: 'p[class*="text-error"]'

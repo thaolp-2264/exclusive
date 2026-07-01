@@ -1,0 +1,155 @@
+﻿,,,LOGIN TESTCASE,,,No: BM-2-901-13,,,,,,,,,
+,,,,,,Version: 3.2.3,,,,,,,,,
+,,,,,,Issue Date: 01/07/2026,,,,,,,,,
+"SUN ASTERISK VIETNAM CO., LTD",,,,,,ISO/IEC 27001:2022 & ISO 9001:2015,,,,,,,,,
+,,,,,,,,,,,,,,,
+,,Total TCs,Passed,Failed,Pending,N/A,Remaining,,,,,,,,
+,,28,24,0,0,4,4,,,,,,,,
+,,,86%,0%,0%,14%,14%,,,,,,,,
+,,,,,,,,,,,,,,,
+Spec/Design link:,qa\screens\login\requirements\spec.md,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+*: Mandatory,,,,,,,,,,,,,,,
+TC ID*,Screen/Function,Big item,Medium item,Test Object,Pre-condition,Test Data,Steps*,Expected results*,Priority,Testcase type,Test Result*,Executed Date*,Test Executor*,Test Environment,"Note
+(Test evidence, DefectID, Actual result)"
+,Accessing,,,,,,,,,,,,,,
+LOGIN-SEC-005,,,,Public login screen displays required controls without an authenticated session,Not authenticated,• empty_value: ,User is on [login] page,"1. See [Login ID] field
+2. See [Login ID] field with {{empty_value}}
+3. See [Password] field
+4. See [Password] field with {{empty_value}}
+5. See [Login] button is disabled
+6. See [Forgot Password] link
+7. See [初回利用の方はこちら] button",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-SEC-001,,,,Authentication failures show a login error — email not found,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Fill [Password] field with {{password}}
+4. Click [Login] button","1. See [Authentication Error] message with {{expected_error}}
+2. See [login] page",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-SEC-001,,,,Authentication failures show a login error — wrong password,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Fill [Password] field with {{password}}
+4. Click [Login] button","1. See [Authentication Error] message with {{expected_error}}
+2. See [login] page",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-SEC-004,,,,Exclusive account with rejected status cannot login,Not authenticated,,User is on [login] page,,High,Not compiled,N/A,,,,Scenario not compiled — re-run `sungen generate --screen login`
+LOGIN-SEC-006,,,,Unauthenticated protected page access redirects to Login,Not authenticated,,User is on [login] page,,High,Not compiled,N/A,,,,Scenario not compiled — re-run `sungen generate --screen login`
+,Function,,,,,,,,,,,,,,
+LOGIN-LOGIC-001,,,,Login button state follows form validity,Not authenticated,"• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com
+• valid_member.password: Aa@123456",User is on [login] page,"1. See [Login] button is disabled
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Press Tab key
+4. See [Login] button is disabled
+5. Fill [Password] field with {{valid_member.password}}
+6. Press Tab key
+7. See [Login] button is enabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-001,,,,Focus-out validation rejects invalid Login ID and Password values — empty email,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key
+4. Fill [Password] field with {{password}}
+5. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-001,,,,Focus-out validation rejects invalid Login ID and Password values — empty password,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key
+4. Fill [Password] field with {{password}}
+5. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-001,,,,Focus-out validation rejects invalid Login ID and Password values — invalid email format,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key
+4. Fill [Password] field with {{password}}
+5. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-001,,,,Focus-out validation rejects invalid Login ID and Password values — password below minimum,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key
+4. Fill [Password] field with {{password}}
+5. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-002,,,,Login ID accepts valid length boundary values — 64 characters accepted,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key","1. See [Login ID] field with {{expected_value}}
+2. See [Login Error] message is hidden",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-005,,,,Login ID blocks values beyond maximum length — 65 characters blocked by maxlength,Not authenticated,,"1. User is on [login] page
+2. Fill [Login ID] field with {{email}}
+3. Press Tab key","1. See [Login ID] field with {{expected_value}}
+2. See [Login Error] message is hidden",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-003,,,,Password length rejects invalid boundary values — 7 characters rejected,Not authenticated,,"1. User is on [login] page
+2. Fill [Password] field with {{password}}
+3. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-003,,,,Password length rejects invalid boundary values — 256 characters rejected,Not authenticated,,"1. User is on [login] page
+2. Fill [Password] field with {{password}}
+3. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-006,,,,Password length accepts valid boundary values — 8 characters accepted,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message is hidden
+2. See [Login] button is enabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-006,,,,Password length accepts valid boundary values — 255 characters accepted,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message is hidden
+2. See [Login] button is enabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-004,,,,Password composition rejects values missing uppercase lowercase or number — missing uppercase,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-004,,,,Password composition rejects values missing uppercase lowercase or number — missing lowercase,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-004,,,,Password composition rejects values missing uppercase lowercase or number — missing number,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message with {{expected_error}}
+2. See [Login] button is disabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-VAL-007,,,,Password composition accepts configured special characters — allowed special characters,Not authenticated,• valid_member.email: le.phuong.thao-b+stg1@sun-asterisk.com,"1. User is on [login] page
+2. Fill [Login ID] field with {{valid_member.email}}
+3. Fill [Password] field with {{password}}
+4. Press Tab key","1. See [Login Error] message is hidden
+2. See [Login] button is enabled",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-SEC-002,,,,XSS payload in Login ID is rejected without script execution,Not authenticated,"• security.xss_payload: <script>alert('xss')</script>
+• error.invalid_email_format: 半角英数記号 64文字以内で入力してください","1. User is on [login] page
+2. Fill [Login ID] field with {{security.xss_payload}}
+3. Press Tab key","1. See [Login Error] message with {{error.invalid_email_format}}
+2. See [Login] button is disabled
+3. See [Authentication Error] message is hidden",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-SEC-003,,,,SQL injection payload in Login ID is rejected without exposing authenticated data,Not authenticated,"• security.sql_payload: ' OR '1'='1
+• error.invalid_email_format: 半角英数記号 64文字以内で入力してください","1. User is on [login] page
+2. Fill [Login ID] field with {{security.sql_payload}}
+3. Press Tab key","1. See [Login Error] message with {{error.invalid_email_format}}
+2. See [Login] button is disabled
+3. See [Authentication Error] message is hidden",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-LOGIC-004,,,,Password visibility icon changes after toggle clicks,Not authenticated,• valid_member.password: Aa@123456,"1. User is on [login] page
+2. Fill [Password] field with {{valid_member.password}}","1. See [Password] field with {{valid_member.password}}
+2. See [Eye Open] icon
+3. See [Eye Close] icon is hidden
+4. Click [Password Visibility] icon
+5. See [Eye Close] icon
+6. See [Eye Open] icon is hidden
+7. See [Password] field with {{valid_member.password}}
+8. Click [Password Visibility] icon
+9. See [Eye Open] icon
+10. See [Eye Close] icon is hidden
+11. See [Password] field with {{valid_member.password}}",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-NAV-001,,,,Forgot Password link navigates to EX-0102,Not authenticated,,"1. User is on [login] page
+2. Click [Forgot Password] link",See [Forgot Password] page,High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-NAV-002,,,,First-time User button opens the configured registration path,Not authenticated,,"1. User is on [login] page
+2. Click [初回利用の方はこちら] button",See [Registration] page,High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-LOGIC-002,,,,Submit valid 23BC member login creates an authenticated member session,Not authenticated,"• approved_member.email: le.phuong.thao-b+stg1@sun-asterisk.com
+• approved_member.password: Aa@123456
+• approved_member.display_name: お名前 お名前","1. User is on [login] page
+2. Fill [Login ID] field with {{approved_member.email}}
+3. Fill [Password] field with {{approved_member.password}}
+4. Click [Login] button","1. See [Member Home] page
+2. See [Member Name] text with {{approved_member.display_name}}",High,Auto,Passed,01/07/2026,,https://e-sharemobi.webrs-staging.com/D_FILbuT/login (chromium),
+LOGIN-LOGIC-003,,,,Valid Corporate Employee credentials authenticate and navigate to the approved corporate destination,Not authenticated,"• approved_employee.email: le.phuong.thao-b+stg+web@sun-asterisk.com
+• approved_employee.password: Aa@123456","1. User is on [login] page
+2. Fill [Login ID] field with {{approved_employee.email}}
+3. Fill [Password] field with {{approved_employee.password}}
+4. Click [Login] button","1. See [Corporate Home] page
+2. See [Corporate Identifier] text with {{approved_employee.email}}",High,Not compiled,N/A,,,,Scenario not compiled — re-run `sungen generate --screen login`
+LOGIN-LOGIC-005,,,,Successful login routes by approval method and exclusive request status,Not authenticated,,User is on [login] page,,High,Not compiled,N/A,,,,Scenario not compiled — re-run `sungen generate --screen login`

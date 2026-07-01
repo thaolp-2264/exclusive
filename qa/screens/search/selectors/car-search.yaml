@@ -1,0 +1,6 @@
+# search Screen Selectors
+# Fill via AI or manually
+
+search:
+  type: 'page'
+  value: '/car-search'
